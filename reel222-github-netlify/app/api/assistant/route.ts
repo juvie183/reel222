@@ -45,7 +45,8 @@ export async function POST(req: NextRequest) {
   // Search context is optional; never send API keys or private playback URLs to the model.
   let catalogue: { title: string; year: string; media: 'movie'|'tv'; id: number; rating: number; overview: string }[] = [];
   try {
-    const search = typeof (body as { search?: unknown }).search === 'string' ? (body as {search: string}).search.trim().slice(0,120) : '';
+    const rawSearch = (body as { search?: unknown }).search;
+    const search = typeof rawSearch === 'string' ? rawSearch.trim().slice(0,120) : '';
     if (recap || translating || companion) throw new Error('No catalogue for recap');
     const data = search ? await tmdb('/search/multi', { query: search, include_adult: false }) : await tmdb('/trending/all/week');
     catalogue = (data.results ?? []).filter((r: any) => !r.adult && ['movie','tv'].includes(r.media_type) && Number.isSafeInteger(r.id)).slice(0,10).map((r: any) => ({title: r.title ?? r.name, year:(r.release_date ?? r.first_air_date ?? '').slice(0,4), media:r.media_type, id:r.id, rating:r.vote_average ?? 0, overview:String(r.overview ?? '').slice(0,500)}));

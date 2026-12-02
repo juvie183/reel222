@@ -1,0 +1,6 @@
+node_modules/
+.next/
+.netlify/
+tests/compiled/
+*.tsbuildinfo
+.env*
