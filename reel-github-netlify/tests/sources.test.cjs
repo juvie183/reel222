@@ -1,0 +1,25 @@
+const assert = require('node:assert/strict');
+const { test } = require('node:test');
+const { selectSources } = require('./compiled/lib/source-validation.js');
+const { sourceRegistry } = require('./compiled/lib/source-registry.js');
+const origin = 'https://media.example.com';
+const movie = { media: 'movie', tmdbId: 123 };
+const base = { ...movie, id: 'main', provider: 'custom', kind: 'video', url: origin + '/licensed.mp4', authorized: true, rightsNote: 'Test license' };
+const config = (...sources) => ({ allowedOrigins: [origin], sources });
+test('all 16 distinct requested names registered', () => { assert.equal(sourceRegistry.length, 16); assert.equal(new Set(sourceRegistry.map(x => x.id)).size,16); });
+test('approved source selected', () => { assert.equal(selectSources(config(base), movie).length,1); });
+test('wrong title or episode rejected', () => { assert.equal(selectSources(config(base), {...movie, tmdbId: 456}).length,0); const tv = {...base, media:'tv', season:0, episode:2}; assert.equal(selectSources(config(tv), {media:'tv',tmdbId:123,season:0,episode:2}).length,1); assert.equal(selectSources(config(tv), {media:'tv',tmdbId:123,season:0,episode:3}).length,0); });
+test('unapproved rows and missing rights rejected', () => { assert.equal(selectSources(config({...base, authorized:false},{...base, rightsNote:''}),movie).length,0); });
+test('unsafe origins and schemes rejected', () => { for (const url of ['http://media.example.com/x','javascript:alert(1)','https://other.example.com/x','https://media.example.com.evil.example/x','https://user:pass@media.example.com/x','https://127.0.0.1/x']) assert.equal(selectSources(config({...base,url}),movie).length,0); });
+test('duplicate IDs, reserved IDs and flagged Videm rejected', () => { assert.equal(selectSources(config(base,base,{...base,id:'__trailer'},{...base,id:'videm',provider:'videm'}),movie).length,1); });
+test('empty configuration is safe', () => assert.deepEqual(selectSources({allowedOrigins:[],sources:[]},movie),[]));
+
+const { getEmbedSources, embedProviders } = require('./compiled/lib/embed-providers.js');
+test('only configured, nonduplicate entries remain', () => { assert.equal(embedProviders.length, 11); assert.equal(new Set(embedProviders.map(p => p.id)).size,11); assert.ok(embedProviders.every(p => p.enabled && p.movie && p.tv)); });
+test('valid movie and episode templates resolve uniquely', () => { for (const target of [movie,{media:'tv',tmdbId:123,season:0,episode:2}]) { const result = getEmbedSources(target); assert.equal(result.length,11); assert.equal(new Set(result.map(s=>s.url)).size,result.length); assert.ok(result.every(s=>s.url.startsWith('https://') && !/[{}]/.test(s.url))); } });
+test('invalid IDs and episode numbers rejected', () => { for (const target of [{...movie,tmdbId:0},{media:'tv',tmdbId:123,season:-1,episode:2},{media:'tv',tmdbId:123,season:1,episode:0}]) assert.deepEqual(getEmbedSources(target),[]); });
+const { bestLevel, resolutionLabel, PLAYER_SANDBOX } = require('./compiled/lib/quality.js');
+test('sandbox allows playback scripts but no popups or top navigation', () => { assert.ok(PLAYER_SANDBOX.includes('allow-scripts')); assert.ok(!/allow-popups|allow-top-navigation|allow-forms/.test(PLAYER_SANDBOX)); });
+test('quality is based on measured video dimensions', () => { assert.match(resolutionLabel(1920,1080), /1080p/); assert.doesNotMatch(resolutionLabel(1280,720), /1080p/); assert.equal(resolutionLabel(0,0),'Resolution not measured'); });
+test('highest level selected by height then width then bitrate', () => { assert.equal(bestLevel([{height:720,width:1280,bitrate:4000},{height:1080,width:1920,bitrate:5000},{height:1080,width:1920,bitrate:6000}]),2); assert.equal(bestLevel([]),-1); });
+test('explicit HLS format preserved on approved sources', () => { assert.equal(selectSources(config({...base, format:'hls'}),movie)[0].format,'hls'); });

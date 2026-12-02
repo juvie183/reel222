@@ -1,0 +1,26 @@
+export type GenreDef = { key: string; label: string; movie?: number[]; tv?: number[] };
+
+export const GENRES: GenreDef[] = [
+  { key: "action", label: "Action", movie: [28], tv: [10759] },
+  { key: "adventure", label: "Adventure", movie: [12], tv: [10759] },
+  { key: "animation", label: "Animation", movie: [16], tv: [16] },
+  { key: "comedy", label: "Comedy", movie: [35], tv: [35] },
+  { key: "crime", label: "Crime", movie: [80], tv: [80] },
+  { key: "documentary", label: "Documentary", movie: [99], tv: [99] },
+  { key: "drama", label: "Drama", movie: [18], tv: [18] },
+  { key: "family", label: "Family", movie: [10751], tv: [10751] },
+  { key: "fantasy", label: "Fantasy", movie: [14], tv: [10765] },
+  { key: "history", label: "History", movie: [36] },
+  { key: "horror", label: "Horror", movie: [27] },
+  { key: "music", label: "Music", movie: [10402] },
+  { key: "mystery", label: "Mystery", movie: [9648], tv: [9648] },
+  { key: "romance", label: "Romance", movie: [10749] },
+  { key: "scifi", label: "Sci-Fi", movie: [878], tv: [10765] },
+  { key: "thriller", label: "Thriller", movie: [53] },
+  { key: "war", label: "War", movie: [10752], tv: [10768] },
+  { key: "western", label: "Western", movie: [37], tv: [37] },
+  { key: "reality", label: "Reality", tv: [10764] },
+  { key: "kids", label: "Kids", tv: [10762] },
+  { key: "talk", label: "Talk Show", tv: [10767] },
+  { key: "news", label: "News", tv: [10763] },
+];

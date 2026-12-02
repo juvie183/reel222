@@ -1,0 +1,18 @@
+export const sourceRegistry = [
+  { id: 'superembed', name: 'SuperEmbed', status: 'Documentation found', note: 'Describes an aggregation service; rights and playback not verified.' },
+  { id: 'vidsrc', name: 'VidSrc', status: 'Documentation found', note: 'Several domains exist; operator identity and rights not verified.' },
+  { id: 'vidlink', name: 'VidLink', status: 'Documentation found', note: 'Movie and episode documentation found; rights not verified.' },
+  { id: 'vidfast', name: 'VidFast', status: 'Documentation found', note: 'Movie and episode documentation found; rights not verified.' },
+  { id: 'multiembed', name: 'MultiEmbed', status: 'Related service', note: 'Referenced in SuperEmbed documentation; may overlap with SuperEmbed.' },
+  { id: '2embed', name: '2Embed', status: 'Secondary references', note: 'Current operator documentation and distribution rights not established.' },
+  { id: 'vidcore', name: 'VidCore', status: 'Documentation found', note: 'Movie and episode documentation found; rights not verified.' },
+  { id: 'autoembed', name: 'AutoEmbed', status: 'Documentation found', note: 'Describes third-party stream aggregation; rights not verified.' },
+  { id: 'embedmaster', name: 'EmbedMaster', status: 'Documentation found', note: 'Player documentation found; rights not verified.' },
+  { id: 'gomo', name: 'Gomo.to', status: 'Secondary references', note: 'Older third-party references; current availability not established.' },
+  { id: 'vidapi', name: 'VidAPI', status: 'Documentation found', note: 'Multiple similarly named services; rights not verified.' },
+  { id: 'cinesrc', name: 'CineSrc', status: 'Documentation found', note: 'Rights not established; supplied description raises copyright concerns.' },
+  { id: 'videm', name: 'Videm', status: 'Security warning', note: 'Recent third-party blacklist reports; do not load until independently cleared.' },
+  { id: 'vidnest', name: 'VidNest', status: 'Documentation found', note: 'Multiple similar domains; rights not verified.' },
+  { id: 'xxiku', name: 'XXIKU', status: 'Documentation found', note: 'Player documentation found; rights not verified.' },
+  { id: 'vidstorm', name: 'VidStorm', status: 'Secondary references', note: 'Third-party references found; rights and current official integration not established.' },
+] as const;

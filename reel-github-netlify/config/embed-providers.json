@@ -1,0 +1,90 @@
+[
+  {
+    "id": "superembed",
+    "name": "SuperEmbed",
+    "enabled": true,
+    "movie": "https://multiembed.mov/?video_id={tmdbId}&tmdb=1",
+    "tv": "https://multiembed.mov/?video_id={tmdbId}&tmdb=1&s={season}&e={episode}",
+    "reference": "https://superembed.stream/"
+  },
+  {
+    "id": "vidsrc",
+    "name": "VidSrc",
+    "enabled": true,
+    "movie": "https://vsembed.su/embed/movie/{tmdbId}",
+    "tv": "https://vsembed.su/embed/tv/{tmdbId}/{season}/{episode}",
+    "reference": "https://vsembed.su/vidsrc/docs/"
+  },
+  {
+    "id": "vidlink",
+    "name": "VidLink",
+    "enabled": true,
+    "movie": "https://vidlink.pro/movie/{tmdbId}",
+    "tv": "https://vidlink.pro/tv/{tmdbId}/{season}/{episode}",
+    "reference": "https://vidlink.pro/"
+  },
+  {
+    "id": "vidfast",
+    "name": "VidFast",
+    "enabled": true,
+    "movie": "https://vidfast.vc/movie/{tmdbId}",
+    "tv": "https://vidfast.vc/tv/{tmdbId}/{season}/{episode}",
+    "reference": "https://vidfast.vc/"
+  },
+  {
+    "id": "vidcore",
+    "name": "VidCore",
+    "enabled": true,
+    "movie": "https://vidcore.org/embed/movie/{tmdbId}",
+    "tv": "https://vidcore.org/embed/tv/{tmdbId}/{season}/{episode}",
+    "reference": "https://vidcore.org/movie-embed-api"
+  },
+  {
+    "id": "autoembed",
+    "name": "AutoEmbed",
+    "enabled": true,
+    "movie": "https://player.autoembed.app/embed/movie/{tmdbId}",
+    "tv": "https://player.autoembed.app/embed/tv/{tmdbId}/{season}/{episode}",
+    "reference": "https://autoembed.app/"
+  },
+  {
+    "id": "embedmaster",
+    "name": "EmbedMaster",
+    "enabled": true,
+    "movie": "https://embedmaster.link/movie/{tmdbId}",
+    "tv": "https://embedmaster.link/tv/{tmdbId}/{season}/{episode}",
+    "reference": "https://embedmaster.com/documentation/"
+  },
+  {
+    "id": "vidapi",
+    "name": "VidAPI",
+    "enabled": true,
+    "movie": "https://vidapi.ru/embed/movie/{tmdbId}",
+    "tv": "https://vidapi.ru/embed/tv/{tmdbId}/{season}/{episode}",
+    "reference": "https://vidapi.ru/api"
+  },
+  {
+    "id": "cinesrc",
+    "name": "CineSrc",
+    "enabled": true,
+    "movie": "https://cinesrc.st/embed/movie/{tmdbId}",
+    "tv": "https://cinesrc.st/embed/tv/{tmdbId}?s={season}&e={episode}",
+    "reference": "https://cinesrc.st/docs"
+  },
+  {
+    "id": "vidnest",
+    "name": "VidNest",
+    "enabled": true,
+    "movie": "https://vidnest.fun/movie/{tmdbId}",
+    "tv": "https://vidnest.fun/tv/{tmdbId}/{season}/{episode}",
+    "reference": "https://vidnest.fun/"
+  },
+  {
+    "id": "xxiku",
+    "name": "XXIKU",
+    "enabled": true,
+    "movie": "https://player.xxiku.com/embed/movie/{tmdbId}",
+    "tv": "https://player.xxiku.com/embed/tv/{tmdbId}/{season}/{episode}",
+    "reference": "https://player.xxiku.com/docs"
+  }
+]

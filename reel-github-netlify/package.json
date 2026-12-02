@@ -1,0 +1,38 @@
+{
+  "name": "reel",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test:sources": "tsc --target ES2020 --module commonjs --strict --skipLibCheck --resolveJsonModule --esModuleInterop --rootDir . --outDir tests/compiled lib/quality.ts lib/source-validation.ts lib/source-registry.ts lib/embed-providers.ts && node --test tests/sources.test.cjs",
+    "test:watch": "tsc --target ES2020 --module commonjs --strict --skipLibCheck --rootDir . --outDir tests/compiled lib/watch-plan.ts && node --test tests/watch-plan.test.cjs",
+    "tv": "node scripts/start-tv.cjs",
+    "tv:dev": "node scripts/start-tv.cjs --dev",
+    "test:lan": "node --test tests/lan.test.cjs",
+    "mirror": "node scripts/start-mirror.cjs",
+    "test:mirror": "node --test tests/mirror.test.cjs",
+    "test:cinema": "tsc --target ES2020 --module commonjs --strict --skipLibCheck --rootDir . --outDir tests/compiled lib/cinema.ts && node --test tests/cinema.test.cjs",
+    "test:intelligence": "tsc --target ES2020 --module commonjs --strict --skipLibCheck --rootDir . --outDir tests/compiled lib/cinema.ts lib/cinema-intelligence.ts && node --test tests/intelligence.test.cjs",
+    "test:player": "node --test tests/player-visibility.test.cjs"
+  },
+  "dependencies": {
+    "next": "^16.4.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "server-only": "0.0.1",
+    "sharp": "^0.34.5",
+    "hls.js": "^1.6.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "^5.9.0"
+  },
+  "version": "2.2.0",
+  "engines": {
+    "node": ">=20.9.0"
+  }
+}
